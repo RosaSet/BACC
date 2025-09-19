@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bac II Grade Calculator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Koulen&family=Battambang:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Authentication Container -->
+    <div id="authContainer" class="w-full max-w-md mx-auto">
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-blue-800 koulen">BAC 12</h1>
+            <h2 class="text-2xl text-gray-700 mt-2 koulen"></h2>
+        </div>
+        <!-- Login Form -->
+        <div id="loginCard" class="card p-8 space-y-6">
+            <h3 class="text-2xl font-bold text-center text-gray-800 koulen">ចូលគណនី</h3>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <input id="loginEmail" type="email" placeholder="អ៊ីមែល" class="input-field auth-input" required>
+                <input id="loginPassword" type="password" placeholder="ពាក្យសម្ងាត់" class="input-field auth-input" required>
+                <button type="submit" class="btn-primary w-full koulen text-2xl">ចូល</button>
+            </form>
+            <p class="text-center text-gray-600">មិនទាន់មានគណនី? <a href="#" onclick="showSignupForm(event)" class="font-bold text-blue-600 hover:underline">បង្កើតគណនី</a></p>
+        </div>
+        <!-- Signup Form -->
+        <div id="signupCard" class="card p-8 space-y-6 hidden">
+            <h3 class="text-2xl font-bold text-center text-gray-800 koulen">បង្កើតគណនីថ្មី</h3>
+            <form onsubmit="handleSignup(event)" class="space-y-4">
+                <input id="signupName" type="text" placeholder="ឈ្មោះ​ពេញ" class="input-field auth-input" required>
+                <input id="signupEmail" type="email" placeholder="អ៊ីមែល" class="input-field auth-input" required>
+                <input id="signupPassword" type="password" placeholder="ពាក្យសម្ងាត់" class="input-field auth-input" required>
+                <button type="submit" class="btn-primary w-full koulen text-2xl">បង្កើត</button>
+            </form>
+            <p class="text-center text-gray-600">មានគណនីរួចហើយ? <a href="#" onclick="showLoginForm(event)" class="font-bold text-blue-600 hover:underline">ចូលគណនី</a></p>
+        </div>
+    </div>
+
+    <!-- Main App Container (Initially Hidden) -->
+    <div id="appContainer" class="w-full max-w-2xl mx-auto hidden">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-brand koulen">BAC 12</div>
+            <div class="nav-links">
+                <a href="#" id="nav-calculator" class="nav-link active" onclick="showPage('calculator')"><i class="fas fa-calculator"></i> <span>គណនា</span></a>
+                <a href="#" id="nav-profile" class="nav-link" onclick="showPage('profile')"><i class="fas fa-user"></i> <span>ប្រវត្តិរូប</span></a>
+                <a href="#" class="nav-link" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> <span>ចាកចេញ</span></a>
+                <button id="darkModeToggle" class="nav-link theme-toggle-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="mt-8">
+            <!-- Profile Page -->
+            <div id="profilePage" class="page hidden">
+                <div class="card p-8 text-center">
+                    <div class="relative w-32 h-32 mx-auto">
+                        <img id="profilePicture" src="https://placehold.co/128x128/3B82F6/FFFFFF?text=User" alt="Profile Picture" class="profile-picture">
+                        <label for="uploadProfilePic" class="profile-upload-btn">
+                            <i class="fas fa-camera"></i>
+                        </label>
+                        <input type="file" id="uploadProfilePic" class="hidden" accept="image/*">
+                    </div>
+                    <div class="flex justify-center items-center gap-2 mt-4">
+                        <h3 id="profileName" class="text-3xl font-bold text-gray-800 koulen"></h3>
+                        <i id="blueTick" class="fas fa-check-circle blue-tick hidden"></i>
+                    </div>
+                    <p id="profileEmail" class="text-lg text-gray-600 mt-1"></p>
+                </div>
+            </div>
+
+            <!-- Calculator Page -->
+            <div id="calculatorPage" class="page">
+                <div id="calculatorCard" class="card p-6 md:p-8 space-y-6">
+                    <div class="tab-container">
+                        <div id="tab-science" class="tab active" onclick="switchStream('science')">ថ្នាក់វិទ្យាសាស្ត្រ</div>
+                        <div id="tab-social" class="tab" onclick="switchStream('social')">ថ្នាក់សង្គម</div>
+                    </div>
+                    <div id="science-subjects" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                        <!-- Science Subjects -->
+                        <div class="flex items-center justify-between"><label for="khmer_sci" class="subject-label"><i class="fas fa-book"></i><span>អក្សរសាស្ត្រខ្មែរ</span></label><input type="number" id="khmer_sci" class="input-field w-24 h-12" placeholder="75"></div>
+                        <div class="flex items-center justify-between"><label for="math_sci" class="subject-label"><i class="fas fa-calculator"></i><span>គណិតវិទ្យា</span></label><input type="number" id="math_sci" class="input-field w-24 h-12" placeholder="125"></div>
+                        <div class="flex items-center justify-between"><label for="physics_sci" class="subject-label"><i class="fas fa-atom"></i><span>រូបវិទ្យា</span></label><input type="number" id="physics_sci" class="input-field w-24 h-12" placeholder="75"></div>
+                        <div class="flex items-center justify-between"><label for="chemistry_sci" class="subject-label"><i class="fas fa-flask"></i><span>គីមីវិទ្យា</span></label><input type="number" id="chemistry_sci" class="input-field w-24 h-12" placeholder="75"></div>
+                        <div class="flex items-center justify-between"><label for="biology_sci" class="subject-label"><i class="fas fa-dna"></i><span>ជីវវិទ្យា</span></label><input type="number" id="biology_sci" class="input-field w-24 h-12" placeholder="75"></div>
+                        <div class="flex items-center justify-between"><label for="history_sci" class="subject-label"><i class="fas fa-landmark"></i><span>ប្រវត្តិ/ភូមិ/សីលធម៌</span></label><input type="number" id="history_sci" class="input-field w-24 h-12" placeholder="50"></div>
+                        <div class="flex items-center justify-between"><label for="foreign_lang_sci" class="subject-label"><i class="fas fa-language"></i><span>ភាសាបរទេស</span></label><input type="number" id="foreign_lang_sci" class="input-field w-24 h-12" placeholder="50"></div>
+                    </div>
+                    <div id="social-subjects" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 hidden">
+                        <!-- Social Subjects -->
+                        <div class="flex items-center justify-between"><label for="khmer_soc" class="subject-label"><i class="fas fa-book"></i><span>អក្សរសាស្ត្រខ្មែរ</span></label><input type="number" id="khmer_soc" class="input-field w-24 h-12" placeholder="125"></div>
+                        <div class="flex items-center justify-between"><label for="math_soc" class="subject-label"><i class="fas fa-calculator"></i><span>គណិតវិទ្យា</span></label><input type="number" id="math_soc" class="input-field w-24 h-12" placeholder="75"></div>
+                        <div class="flex items-center justify-between"><label for="history_soc" class="subject-label"><i class="fas fa-scroll"></i><span>ប្រវត្តិវិទ្យា</span></label><input type="number" id="history_soc" class="input-field w-24 h-12" placeholder="75"></div>
+                        <div class="flex items-center justify-between"><label for="geography_soc" class="subject-label"><i class="fas fa-globe-asia"></i><span>ភូមិវិទ្យា</span></label><input type="number" id="geography_soc" class="input-field w-24 h-12" placeholder="75"></div>
+                        <div class="flex items-center justify-between"><label for="moral_soc" class="subject-label"><i class="fas fa-balance-scale"></i><span>សីលធម៌ ពលរដ្ឋ</span></label><input type="number" id="moral_soc" class="input-field w-24 h-12" placeholder="75"></div>
+                        <div class="flex items-center justify-between"><label for="earth_soc" class="subject-label"><i class="fas fa-leaf"></i><span>ផែនដី & បរិស្ថាន</span></label><input type="number" id="earth_soc" class="input-field w-24 h-12" placeholder="50"></div>
+                        <div class="flex items-center justify-between"><label for="foreign_lang_soc" class="subject-label"><i class="fas fa-language"></i><span>ភាសាបរទេស</span></label><input type="number" id="foreign_lang_soc" class="input-field w-24 h-12" placeholder="50"></div>
+                    </div>
+                    <div class="pt-4 flex justify-center">
+                        <button onclick="calculateGrade()" class="btn-primary koulen text-2xl">គណនាលទ្ធផល</button>
+                    </div>
+                </div>
+                <div id="resultCard" class="result-card mt-8" onclick="resetCalculator()">
+                    <h3 class="text-3xl koulen">លទ្ធផលរបស់អ្នក</h3>
+                    <div class="space-y-4 mt-4">
+                        <p class="text-xl"><span class="result-label"><i class="fas fa-star"></i> ពិន្ទុសរុប:</span> <span id="totalScore" class="font-bold text-3xl ml-2"></span></p>
+                        <p class="text-xl"><span class="result-label"><i class="fas fa-chart-line"></i> មធ្យមភាគ:</span> <span id="averageScore" class="font-bold text-3xl ml-2"></span></p>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-2xl result-label justify-center"><i class="fas fa-graduation-cap"></i> និទ្ទេស</p>
+                        <p id="finalGrade" class="koulen text-8xl font-bold mt-2"></p>
+                    </div>
+                    <p class="mt-8 text-white/80 text-lg koulen">ចុចដើម្បីគណនាម្ដងទៀត</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
